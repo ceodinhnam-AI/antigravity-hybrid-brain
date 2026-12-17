@@ -1,0 +1,187 @@
+{
+  "description": "Danh sách kho Git gốc (Upstream GitHub) của các Global Skills đã đóng gói/băm nhỏ không giữ thư mục .git trực tiếp trong ~/.gemini/config/skills.",
+  "tracked_upstreams": [
+    {
+      "skill": "project-blueprint-architect (superpowers)",
+      "remote_url": "https://github.com/obra/superpowers.git",
+      "local_dir": "~/.gemini/config/skills/project-blueprint-architect",
+      "recorded_sha": "2ce8aa15d05bd57213e6f746f953aafb7ded7a8b",
+      "recorded_date": "2026-10-21"
+    },
+    {
+      "skill": "project-blueprint-architect (mattpocock)",
+      "remote_url": "https://github.com/mattpocock/skills.git",
+      "local_dir": "~/.gemini/config/skills/project-blueprint-architect",
+      "recorded_sha": "a496f5513d4a4cf889bc48e189e579f4b0bdf6aa",
+      "recorded_date": "2026-10-29"
+    },
+    {
+      "skill": "project-blueprint-architect (spec-kit)",
+      "remote_url": "https://github.com/github/spec-kit.git",
+      "local_dir": "~/.gemini/config/skills/project-blueprint-architect",
+      "recorded_sha": "7370e592f3cd9c06e5b698983957e227c75b30e2",
+      "recorded_date": "2026-10-30"
+    },
+    {
+      "skill": "project-blueprint-architect (pm-skills)",
+      "remote_url": "https://github.com/product-on-purpose/pm-skills.git",
+      "local_dir": "~/.gemini/config/skills/project-blueprint-architect",
+      "recorded_sha": "9335f2c33d54a5ee6074296ae2e3172eea8e321c",
+      "recorded_date": "2026-10-29"
+    },
+    {
+      "skill": "reverse-engineer-anything",
+      "remote_url": "https://github.com/morluto/rea.git",
+      "local_dir": "~/.gemini/config/skills/reverse-engineer-anything",
+      "recorded_sha": "ce5bc8cb0149c230e571126e2e7d9f43c86a823d",
+      "recorded_date": "2026-10-22"
+    },
+    {
+      "skill": "gsap-skills",
+      "remote_url": "https://github.com/greensock/gsap-skills.git",
+      "local_dir": "~/.gemini/config/skills/gsap-skills",
+      "recorded_sha": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+      "recorded_date": "2026-10-30"
+    },
+    {
+      "skill": "security-audit",
+      "remote_url": "https://github.com/cloudflare/security-audit-skill.git",
+      "local_dir": "~/.gemini/config/skills/security-audit",
+      "recorded_sha": "c1c8a8c1471069fb0e188eeaff69b8e8db6564a8",
+      "recorded_date": "2026-10-30"
+    },
+    {
+      "skill": "ui-ux-design-pro-max (ui-ux-pro-max)",
+      "remote_url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git",
+      "local_dir": "~/.gemini/config/skills/ui-ux-design-pro-max",
+      "recorded_sha": "28b3b8dee8c976df4fa3e94aed4e092ad43fcb03",
+      "recorded_date": "2026-10-30"
+    },
+    {
+      "skill": "ui-ux-design-pro-max (awesome-design-md)",
+      "remote_url": "https://github.com/VoltAgent/awesome-design-md.git",
+      "local_dir": "~/.gemini/config/skills/ui-ux-design-pro-max",
+      "recorded_sha": "fcc70284932276d085f01ef9f83edde90b1258cb",
+      "recorded_date": "2026-10-30"
+    },
+    {
+      "skill": "brand-editorial-graphic-studio (office-skills)",
+      "remote_url": "https://github.com/claude-office-skills/skills.git",
+      "local_dir": "~/.gemini/config/skills/brand-editorial-graphic-studio",
+      "recorded_sha": "9c4c7d5cd2813a8936bf2c9fdb174ea883b85a11",
+      "recorded_date": "2026-10-30"
+    },
+    {
+      "skill": "prompts-chat",
+      "remote_url": "https://github.com/f/prompts.chat.git",
+      "local_dir": "~/.gemini/config/skills/prompts-chat",
+      "recorded_sha": "332cba7db387f092987ff8b3b3744c1c754c244e",
+      "recorded_date": "2026-10-30"
+    },
+    {
+      "skill": "webapp-app-ux-workflow (impeccable)",
+      "remote_url": "https://github.com/pbakaus/impeccable.git",
+      "local_dir": "~/.gemini/config/skills/webapp-app-ux-workflow",
+      "recorded_sha": "df3a4abe7d0840d5f60324812c432e00b66a4e75",
+      "recorded_date": "2026-10-30"
+    },
+    {
+      "skill": "webapp-app-ux-workflow (emilkowalski)",
+      "remote_url": "https://github.com/emilkowalski/skill.git",
+      "local_dir": "~/.gemini/config/skills/webapp-app-ux-workflow",
+      "recorded_sha": "a81dbca07f2217b7103e510c0f13f8d5b017afc9",
+      "recorded_date": "2026-10-28"
+    },
+    {
+      "skill": "webapp-app-ux-workflow (vercel-agent-skills)",
+      "remote_url": "https://github.com/vercel-labs/agent-skills.git",
+      "local_dir": "~/.gemini/config/skills/webapp-app-ux-workflow",
+      "recorded_sha": "1a2c79d4e6c4a2283dc2c614b6538cbe1ed5ca62",
+      "recorded_date": "2026-10-27"
+    },
+    {
+      "skill": "webapp-app-ux-workflow (vercel-wig)",
+      "remote_url": "https://github.com/vercel-labs/web-interface-guidelines.git",
+      "local_dir": "~/.gemini/config/skills/webapp-app-ux-workflow",
+      "recorded_sha": "434b7f91364665f2f733b310ec54809bf8f37937",
+      "recorded_date": "2026-10-05"
+    },
+    {
+      "skill": "webapp-app-ux-workflow (ui-design-brain)",
+      "remote_url": "https://github.com/carmahhawwari/ui-design-brain.git",
+      "local_dir": "~/.gemini/config/skills/webapp-app-ux-workflow",
+      "recorded_sha": "38f04c5a1dee55d99c686a16643cef4e2ce0f7a2",
+      "recorded_date": "2026-02-27"
+    },
+    {
+      "skill": "webapp-app-ux-workflow (ibelick-ui-skills)",
+      "remote_url": "https://github.com/ibelick/ui-skills.git",
+      "local_dir": "~/.gemini/config/skills/webapp-app-ux-workflow",
+      "recorded_sha": "3823f1573f6fb564a091a062594b95066dbd974c",
+      "recorded_date": "2026-10-30"
+    },
+    {
+      "skill": "webapp-app-ux-workflow (callstack-rn)",
+      "remote_url": "https://github.com/callstackincubator/agent-skills.git",
+      "local_dir": "~/.gemini/config/skills/webapp-app-ux-workflow",
+      "recorded_sha": "59e9d17446a248b21d86f078fcd0bd2d36db1ca4",
+      "recorded_date": "2026-10-08"
+    },
+    {
+      "skill": "webapp-app-ux-workflow (flutter-skills)",
+      "remote_url": "https://github.com/flutter/skills.git",
+      "local_dir": "~/.gemini/config/skills/webapp-app-ux-workflow",
+      "recorded_sha": "1bd8f2caa144c11b9153706c8de5f6d3e074b799",
+      "recorded_date": "2026-10-30"
+    },
+    {
+      "skill": "ui-ux-cro-auditor (garrytan-gstack)",
+      "remote_url": "https://github.com/garrytan/gstack.git",
+      "local_dir": "~/.gemini/config/skills/ui-ux-cro-auditor",
+      "recorded_sha": "a2ce5bd8880e4ddab77e9656ff2a776082f31972",
+      "recorded_date": "2026-11-01"
+    },
+    {
+      "skill": "ui-ux-cro-auditor (addyosmani-web-quality)",
+      "remote_url": "https://github.com/addyosmani/web-quality-skills.git",
+      "local_dir": "~/.gemini/config/skills/ui-ux-cro-auditor",
+      "recorded_sha": "afa8da942115f2961fdbfa80807ea0b232ff6c00",
+      "recorded_date": "2026-08-24"
+    },
+    {
+      "skill": "ui-ux-cro-auditor (coreyhaines-marketingskills)",
+      "remote_url": "https://github.com/coreyhaines31/marketingskills.git",
+      "local_dir": "~/.gemini/config/skills/ui-ux-cro-auditor",
+      "recorded_sha": "88c79f6528a9347420e57ceb1fff9a60de651768",
+      "recorded_date": "2026-10-30"
+    },
+    {
+      "skill": "ui-ux-cro-auditor (narenkatakam-ux-audit)",
+      "remote_url": "https://github.com/narenkatakam/ux-audit.git",
+      "local_dir": "~/.gemini/config/skills/ui-ux-cro-auditor",
+      "recorded_sha": "72753bb7d3ee7ac296408c480735cb93ab371c94",
+      "recorded_date": "2026-04-30"
+    },
+    {
+      "skill": "ui-ux-cro-auditor (tommygeoco-ui-audit)",
+      "remote_url": "https://github.com/tommygeoco/ui-audit.git",
+      "local_dir": "~/.gemini/config/skills/ui-ux-cro-auditor",
+      "recorded_sha": "eea862b35b6c472590c6c72b91e0cc2c184f5326",
+      "recorded_date": "2026-01-17"
+    },
+    {
+      "skill": "deeptutor-cli (HKUDS-DeepTutor)",
+      "remote_url": "https://github.com/HKUDS/DeepTutor.git",
+      "local_dir": "~/.gemini/config/skills/deeptutor-cli",
+      "recorded_sha": "f7aed0744c36c5afef16a4261c31ebee1208cac2",
+      "recorded_date": "2026-11-01"
+    },
+    {
+      "skill": "marketingskills (coreyhaines31)",
+      "remote_url": "https://github.com/coreyhaines31/marketingskills.git",
+      "local_dir": "~/.gemini/config/skills/marketingskills",
+      "recorded_sha": "1f837447b20bb6f0e72d87b80ece1c221c362c7d",
+      "recorded_date": "2026-11-16"
+    }
+  ]
+}

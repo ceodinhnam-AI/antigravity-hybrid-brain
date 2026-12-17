@@ -1,0 +1,1445 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini CRM - Quản lý Lead & Thanh toán SePay | New Plus Media</title>
+  <link rel="icon" type="image/png" href="/assets/images/npm-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('npm_crm_theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --bg-page: linear-gradient(135deg, #EFF6FF 0%, #F5F3FF 52%, #ECFEFF 100%);
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F8FAFC;
+      --bg-header: rgba(255, 255, 255, 0.92);
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --brand-grad: linear-gradient(135deg, #2563EB 0%, #7C3AED 100%);
+      --brand-grad-hover: linear-gradient(135deg, #1D4ED8 0%, #6D28D9 100%);
+      --brand-blue: #2563EB;
+      --brand-purple: #7C3AED;
+      --success-bg: #DCFCE7;
+      --success-text: #166534;
+      --warning-bg: #FEF3C7;
+      --warning-text: #92400E;
+      --info-bg: #E0F2FE;
+      --info-text: #075985;
+      --danger-bg: #FEE2E2;
+      --danger-text: #991B1B;
+      --shadow-sm: 0 4px 14px rgba(37, 99, 235, 0.08);
+      --shadow-md: 0 14px 32px rgba(30, 58, 138, 0.12);
+      --radius-md: 12px;
+      --radius-lg: 18px;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: linear-gradient(135deg, #070D1F 0%, #140E2E 52%, #0A1B33 100%);
+      --bg-surface: #11182F;
+      --bg-subtle: #18213D;
+      --bg-header: rgba(11, 16, 38, 0.92);
+      --text-primary: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+      --border: #253052;
+      --border-strong: #374775;
+      --success-bg: rgba(22, 163, 74, 0.2);
+      --success-text: #86EFAC;
+      --warning-bg: rgba(217, 119, 6, 0.22);
+      --warning-text: #FDE68A;
+      --info-bg: rgba(14, 165, 233, 0.2);
+      --info-text: #7DD3FC;
+      --danger-bg: rgba(220, 38, 38, 0.22);
+      --danger-text: #FCA5A5;
+      --shadow-sm: 0 6px 18px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg-page);
+      background-attachment: fixed;
+      color: var(--text-primary);
+      min-height: 100vh;
+      line-height: 1.55;
+      overflow-x: clip;
+    }
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+    .tabular { font-variant-numeric: tabular-nums; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    a { color: var(--brand-blue); text-decoration: none; }
+    [data-theme="dark"] a { color: #7DD3FC; }
+    :focus-visible { outline: 3px solid #6366F1; outline-offset: 2px; }
+
+    /* Login View */
+    .login-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .login-card {
+      width: 100%;
+      max-width: 430px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      padding: 34px 28px;
+    }
+    .login-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .login-brand img {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      object-fit: cover;
+    }
+    .login-brand h1 { font-size: 1.25rem; font-weight: 800; line-height: 1.25; }
+    .login-brand p { font-size: 0.85rem; color: var(--text-secondary); }
+    .field { margin-bottom: 16px; }
+    .field label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-primary);
+    }
+    .input, .select, .textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .textarea { min-height: 88px; resize: vertical; }
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: #6366F1;
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.18);
+      outline: none;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s;
+      white-space: nowrap;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--brand-grad);
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px rgba(79, 70, 229, 0.26);
+    }
+    .btn-primary:hover { background: var(--brand-grad-hover); }
+    .btn-outline {
+      background: var(--bg-surface);
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+    .btn-outline:hover { border-color: #6366F1; }
+    .btn-success {
+      background: #16A34A;
+      color: #FFFFFF;
+    }
+    .btn-danger {
+      background: #DC2626;
+      color: #FFFFFF;
+    }
+    .btn-sm { min-height: 36px; padding: 0 12px; font-size: 0.82rem; border-radius: 8px; }
+    .btn-full { width: 100%; }
+
+    .alert-inline {
+      display: none;
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .alert-inline.is-visible { display: block; }
+    .alert-inline.error { background: var(--danger-bg); color: var(--danger-text); }
+    .alert-inline.success { background: var(--success-bg); color: var(--success-text); }
+    .alert-inline.info { background: var(--info-bg); color: var(--info-text); }
+    .login-hint {
+      margin-top: 16px;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    /* App Shell */
+    .app-shell { display: none; min-height: 100vh; }
+    .app-shell.is-active { display: block; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-header);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand-group { display: flex; align-items: center; gap: 12px; }
+    .brand-group img { width: 38px; height: 38px; border-radius: 10px; object-fit: cover; }
+    .brand-title { font-size: 1.05rem; font-weight: 800; line-height: 1.2; }
+    .brand-sub { font-size: 0.78rem; color: var(--text-secondary); }
+    .topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--success-bg);
+      color: var(--success-text);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #16A34A; }
+
+    .container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 24px 20px 60px;
+    }
+
+    /* Nav Tabs */
+    .tabs-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+      background: var(--bg-surface);
+      padding: 6px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 42px;
+      padding: 0 16px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 0.88rem;
+      transition: background 0.2s, color 0.2s;
+    }
+    .tab-btn:hover { color: var(--text-primary); background: var(--bg-subtle); }
+    .tab-btn.is-active {
+      background: var(--brand-grad);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.24);
+    }
+    .badge-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      background: rgba(15, 23, 42, 0.12);
+    }
+    .tab-btn.is-active .badge-count { background: rgba(255, 255, 255, 0.25); color: #FFFFFF; }
+    .badge-warn { background: #F59E0B; color: #0F172A; }
+
+    .tab-panel { display: none; }
+    .tab-panel.is-active { display: block; }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+    .kpi-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+    }
+    .kpi-card.accent {
+      background: var(--brand-grad);
+      color: #FFFFFF;
+      border-color: transparent;
+    }
+    .kpi-card.accent .kpi-label, .kpi-card.accent .kpi-sub { color: rgba(255, 255, 255, 0.88); }
+    .kpi-label { font-size: 0.83rem; font-weight: 700; color: var(--text-secondary); margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+    .kpi-value { font-size: 1.75rem; font-weight: 800; line-height: 1.2; margin-bottom: 4px; }
+    .kpi-sub { font-size: 0.8rem; color: var(--text-muted); }
+
+    /* Panel Card & Toolbar */
+    .panel-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+    .toolbar {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      flex: 1 1 320px;
+    }
+    .search-box {
+      position: relative;
+      flex: 1 1 240px;
+      max-width: 360px;
+    }
+    .search-box svg {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+    .search-box input { padding-left: 38px; }
+    .filter-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+    .filter-pill {
+      min-height: 36px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .filter-pill.is-active {
+      background: #2563EB;
+      border-color: #2563EB;
+      color: #FFFFFF;
+    }
+
+    /* Table */
+    .table-wrap { width: 100%; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 820px; }
+    th, td {
+      padding: 13px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+      font-size: 0.88rem;
+    }
+    th {
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+    tbody tr:hover { background: var(--bg-subtle); }
+    .cell-main { font-weight: 700; color: var(--text-primary); }
+    .cell-sub { font-size: 0.8rem; color: var(--text-secondary); margin-top: 2px; }
+    .code-chip {
+      display: inline-block;
+      padding: 4px 9px;
+      border-radius: 7px;
+      background: var(--info-bg);
+      color: var(--info-text);
+      font-weight: 700;
+      font-size: 0.8rem;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .st-pending { background: var(--warning-bg); color: var(--warning-text); }
+    .st-paid, .st-matched, .st-manual { background: var(--success-bg); color: var(--success-text); }
+    .st-contacted { background: var(--info-bg); color: var(--info-text); }
+    .st-cancelled, .st-unmatched { background: var(--danger-bg); color: var(--danger-text); }
+    .st-ignored { background: var(--bg-subtle); color: var(--text-muted); }
+
+    .quick-links { display: flex; gap: 6px; margin-top: 5px; }
+    .mini-link {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+    }
+    .row-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .empty-state {
+      padding: 48px 20px;
+      text-align: center;
+      color: var(--text-secondary);
+    }
+    .empty-state h3 { color: var(--text-primary); margin-bottom: 6px; font-size: 1.05rem; }
+
+    /* Two-column utility layout (Simulator & Settings) */
+    .split-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .card-pad { padding: 24px; }
+    .card-pad h2 { font-size: 1.15rem; font-weight: 800; margin-bottom: 6px; }
+    .card-pad .desc { font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 18px; }
+    .copy-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .copy-row input { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 0.84rem; }
+    .guide-list {
+      padding-left: 18px;
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+      display: grid;
+      gap: 10px;
+    }
+    .guide-list strong { color: var(--text-primary); }
+
+    /* Modal Drawer for Lead Detail */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(15, 23, 42, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: flex-end;
+    }
+    .modal-backdrop.is-open { display: flex; }
+    .drawer {
+      width: 100%;
+      max-width: 480px;
+      height: 100%;
+      background: var(--bg-surface);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-md);
+    }
+    .drawer-head {
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .drawer-body {
+      padding: 20px 22px;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .drawer-foot {
+      padding: 16px 22px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .meta-box {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+    }
+    .meta-box span { display: block; font-size: 0.75rem; color: var(--text-muted); font-weight: 700; }
+    .meta-box strong { display: block; font-size: 0.88rem; margin-top: 2px; word-break: break-word; }
+
+    /* Toast */
+    .toast-wrap {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 120;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: calc(100vw - 36px);
+    }
+    .toast {
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: #0F172A;
+      color: #FFFFFF;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+      border-left: 4px solid #38BDF8;
+    }
+    .toast.success { border-left-color: #22C55E; }
+    .toast.error { border-left-color: #EF4444; }
+
+    @media (max-width: 1024px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .split-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .kpi-grid { grid-template-columns: minmax(0, 1fr); }
+      .topbar-inner { padding: 10px 14px; }
+      .container { padding: 16px 14px 48px; }
+      .meta-grid { grid-template-columns: minmax(0, 1fr); }
+      .copy-row { flex-direction: column; align-items: stretch; }
+    }
+  </style>
+</head>
+<body>
+  <!-- LOGIN SCREEN -->
+  <section id="login-screen" class="login-screen" aria-label="Đăng nhập quản trị Mini CRM">
+    <div class="login-card">
+      <div class="login-brand">
+        <img src="/assets/images/npm-logo.png" alt="New Plus Media" width="44" height="44">
+        <div>
+          <h1>Mini CRM New Plus Media</h1>
+          <p>Quản lý Lead & Đối soát SePay ACB 51982139</p>
+        </div>
+      </div>
+
+      <div id="login-error" class="alert-inline error" role="alert"></div>
+
+      <form id="login-form" novalidate>
+        <div class="field">
+          <label for="login-user">Tên đăng nhập</label>
+          <input id="login-user" class="input" type="text" value="admin" autocomplete="username" required>
+        </div>
+        <div class="field">
+          <label for="login-pass">Mật khẩu quản trị</label>
+          <input id="login-pass" class="input" type="password" placeholder="Nhập mật khẩu trong file .env" autocomplete="current-password" required>
+        </div>
+        <button id="login-submit" type="submit" class="btn btn-primary btn-full">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span>Đăng nhập hệ thống</span>
+        </button>
+      </form>
+
+      <div class="login-hint">
+        Tài khoản và mật khẩu được lưu an toàn trong file <strong>.env</strong> của thư mục Mini CRM. Bạn có thể mở file <strong>.env</strong> bằng Notepad để đổi mật khẩu bất cứ lúc nào.
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN CRM SHELL -->
+  <div id="app-shell" class="app-shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand-group">
+          <img src="/assets/images/npm-logo.png" alt="New Plus Media" width="38" height="38">
+          <div>
+            <div class="brand-title font-heading">Mini CRM - New Plus Media</div>
+            <div class="brand-sub">Khóa học Phát Triển Kinh Doanh Bằng A.I | ACB 51982139</div>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <span class="status-pill" id="db-status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>SQLite Online</span>
+          </span>
+          <a href="/" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            <span>Mở Website</span>
+          </a>
+          <button id="theme-btn" type="button" class="btn btn-outline btn-sm" aria-label="Đổi giao diện Sáng hoặc Tối">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <span id="theme-btn-text">Tối</span>
+          </button>
+          <button id="logout-btn" type="button" class="btn btn-outline btn-sm">Đăng xuất</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- NAVIGATION TABS -->
+      <nav class="tabs-bar" role="tablist" aria-label="Các phân mục Mini CRM">
+        <button class="tab-btn is-active" role="tab" aria-selected="true" data-tab="leads" id="tab-leads">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Khách hàng (Leads)</span>
+          <span class="badge-count tabular" id="badge-leads">0</span>
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="transactions" id="tab-transactions">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          <span>Giao dịch SePay (ACB)</span>
+          <span class="badge-count tabular" id="badge-tx">0</span>
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="simulator" id="tab-simulator">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          <span>Test Giả Lập SePay</span>
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="settings" id="tab-settings">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Cài đặt & Nối SePay</span>
+        </button>
+      </nav>
+
+      <!-- TAB 1: LEADS -->
+      <section id="panel-leads" class="tab-panel is-active">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Tổng khách đăng ký (Lead)</div>
+            <div class="kpi-value tabular" id="kpi-total">0</div>
+            <div class="kpi-sub">Thu thập từ Website khóa học</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Chờ thanh toán</div>
+            <div class="kpi-value tabular" id="kpi-pending">0</div>
+            <div class="kpi-sub">Đã đăng ký, chờ chuyển khoản ACB</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Đã thanh toán</div>
+            <div class="kpi-value tabular" id="kpi-paid">0</div>
+            <div class="kpi-sub tabular" id="kpi-rate">Tỷ lệ chuyển đổi: 0%</div>
+          </div>
+          <div class="kpi-card accent">
+            <div class="kpi-label">Tổng tiền đã thu (ACB 51982139)</div>
+            <div class="kpi-value tabular" id="kpi-revenue">0 đ</div>
+            <div class="kpi-sub tabular" id="kpi-unmatched">Giao dịch chưa khớp: 0</div>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="toolbar">
+            <div class="toolbar-left">
+              <div class="search-box">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input id="lead-search" class="input" type="search" placeholder="Tìm tên, SĐT, email, doanh nghiệp, mã CK...">
+              </div>
+              <div class="filter-pills" id="lead-filters">
+                <button type="button" class="filter-pill is-active" data-status="all">Tất cả</button>
+                <button type="button" class="filter-pill" data-status="pending">Chờ thanh toán</button>
+                <button type="button" class="filter-pill" data-status="paid">Đã thanh toán</button>
+                <button type="button" class="filter-pill" data-status="contacted">Đã liên hệ</button>
+                <button type="button" class="filter-pill" data-status="cancelled">Đã hủy</button>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button id="refresh-btn" type="button" class="btn btn-outline btn-sm">Làm mới</button>
+              <a id="export-csv-btn" href="/api/admin/leads/export.csv" class="btn btn-primary btn-sm">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span>Xuất Excel (.csv)</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Khách hàng & Doanh nghiệp</th>
+                  <th>Liên hệ nhanh</th>
+                  <th>Nội dung CK</th>
+                  <th>Đã thu</th>
+                  <th>Trạng thái</th>
+                  <th>Thời gian</th>
+                  <th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="leads-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: SEPAY TRANSACTIONS -->
+      <section id="panel-transactions" class="tab-panel">
+        <div id="unmatched-alert" class="alert-inline info"></div>
+        <div class="panel-card">
+          <div class="toolbar">
+            <div class="toolbar-left">
+              <div class="filter-pills" id="tx-filters">
+                <button type="button" class="filter-pill is-active" data-tx-status="all">Tất cả giao dịch</button>
+                <button type="button" class="filter-pill" data-tx-status="matched">Tự động khớp</button>
+                <button type="button" class="filter-pill" data-tx-status="unmatched">Chưa khớp</button>
+                <button type="button" class="filter-pill" data-tx-status="manual">Khớp thủ công</button>
+              </div>
+            </div>
+            <button id="refresh-tx-btn" type="button" class="btn btn-outline btn-sm">Tải lại giao dịch</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Ngày giờ</th>
+                  <th>Ngân hàng / STK</th>
+                  <th>Nội dung chuyển khoản</th>
+                  <th>Số tiền vào</th>
+                  <th>Trạng thái khớp</th>
+                  <th>Khách hàng tương ứng</th>
+                </tr>
+              </thead>
+              <tbody id="tx-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: SEPAY SIMULATOR -->
+      <section id="panel-simulator" class="tab-panel">
+        <div class="split-grid">
+          <div class="panel-card card-pad">
+            <h2>Giả lập giao dịch SePay (Kiểm thử 1-Click)</h2>
+            <p class="desc">Dùng để kiểm tra nhanh ngay trên máy tính: mô phỏng SePay báo tiền vào tài khoản ACB 51982139 -> Mini CRM tự động khớp Lead -> Website tự chuyển sang "Đã thanh toán".</p>
+            <div id="sim-result" class="alert-inline"></div>
+            <form id="sim-form">
+              <div class="field">
+                <label for="sim-lead-select">Chọn khách hàng đang chờ thanh toán (tự điền nội dung CK)</label>
+                <select id="sim-lead-select" class="select">
+                  <option value="">-- Hoặc tự nhập nội dung chuyển khoản bên dưới --</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="sim-content">Nội dung chuyển khoản khách ghi *</label>
+                <input id="sim-content" class="input" type="text" placeholder="VD: KDAI 0913898286" required>
+              </div>
+              <div class="field">
+                <label for="sim-amount">Số tiền chuyển vào (VND) *</label>
+                <input id="sim-amount" class="input tabular" type="number" min="1000" step="1000" value="5000000" required>
+              </div>
+              <button id="sim-submit" type="submit" class="btn btn-primary btn-full">Bắn giao dịch SePay giả lập ngay</button>
+            </form>
+          </div>
+
+          <div class="panel-card card-pad">
+            <h2>Kịch bản kiểm tra trọn vẹn 4 bước</h2>
+            <p class="desc">Bạn có thể tự kiểm chứng luồng khách hàng thực tế trong 30 giây:</p>
+            <ol class="guide-list">
+              <li>Bấm nút <strong>Mở Website</strong> trên thanh tiêu đề để mở trang khóa học tại <code>http://localhost:3838/</code>.</li>
+              <li>Kéo xuống mục Đăng ký, điền tên + SĐT mẫu rồi bấm <strong>Gửi đăng ký & xem thông tin VietQR</strong>.</li>
+              <li>Quay lại tab này -> chọn khách hàng vừa tạo -> bấm <strong>Bắn giao dịch SePay giả lập ngay</strong>.</li>
+              <li>Quay về tab Website -> bấm <strong>Kiểm tra trạng thái thanh toán</strong> -> Trang sẽ lập tức hiện màu xanh <strong>"Đã xác nhận thanh toán thành công!"</strong> kèm đúng số tiền.</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: SETTINGS & SEPAY GUIDE -->
+      <section id="panel-settings" class="tab-panel">
+        <div class="split-grid">
+          <div class="panel-card card-pad">
+            <h2>Cấu hình đối soát tài khoản ngân hàng</h2>
+            <p class="desc">Cài đặt quy tắc khớp chuyển khoản cho tài khoản ACB của bạn. Đặt học phí tối thiểu = 0 để linh hoạt theo gói doanh nghiệp.</p>
+            <div id="settings-msg" class="alert-inline"></div>
+            <form id="settings-form">
+              <div class="field">
+                <label for="set-bank-name">Tên ngân hàng hiển thị</label>
+                <input id="set-bank-name" class="input" type="text" required>
+              </div>
+              <div class="field">
+                <label for="set-bank-stk">Số tài khoản nhận tiền (ACB)</label>
+                <input id="set-bank-stk" class="input tabular" type="text" required>
+              </div>
+              <div class="field">
+                <label for="set-account-name">Chủ tài khoản (VIẾT HOA KHÔNG DẤU)</label>
+                <input id="set-account-name" class="input" type="text" required>
+              </div>
+              <div class="field">
+                <label for="set-prefix">Tiền tố nội dung chuyển khoản</label>
+                <input id="set-prefix" class="input" type="text" required>
+              </div>
+              <div class="field">
+                <label for="set-min-amount">Số tiền tối thiểu để tự duyệt (VND, 0 = linh hoạt)</label>
+                <input id="set-min-amount" class="input tabular" type="number" min="0" step="1000" required>
+              </div>
+              <button type="submit" class="btn btn-primary">Lưu cấu hình đối soát</button>
+            </form>
+          </div>
+
+          <div class="panel-card card-pad">
+            <h2>Thông tin kết nối SePay (my.sepay.vn)</h2>
+            <p class="desc">Khi đưa Mini CRM lên Internet (HTTPS qua Cloudflare Tunnel hoặc VPS), dán đường dẫn sau vào mục <strong>Tích hợp Webhooks</strong> trên SePay:</p>
+            <div class="field">
+              <label for="ep-sepay">URL Webhook nhận biến động SePay (POST)</label>
+              <div class="copy-row">
+                <input id="ep-sepay" class="input" type="text" readonly>
+                <button type="button" class="btn btn-outline btn-sm" data-copy="ep-sepay">Sao chép</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="ep-landing">URL Webhook Landing Page (lead + check_pay)</label>
+              <div class="copy-row">
+                <input id="ep-landing" class="input" type="text" readonly>
+                <button type="button" class="btn btn-outline btn-sm" data-copy="ep-landing">Sao chép</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="ep-key">SEPAY_API_KEY (Xác thực Header Apikey - xem đầy đủ trong file .env)</label>
+              <input id="ep-key" class="input" type="text" readonly>
+            </div>
+            <ol class="guide-list">
+              <li>Đăng nhập <strong>my.sepay.vn</strong> -> vào <strong>Tích hợp Webhooks</strong> -> bấm <strong>Thêm Webhook</strong>.</li>
+              <li>Chọn tài khoản <strong>ACB 51982139</strong>, sự kiện <strong>Có tiền vào</strong>, kiểu xác thực <strong>API Key</strong>.</li>
+              <li>Dán URL <code>https://&lt;ten-mien-cua-ban&gt;/api/webhook/sepay</code> và đúng mã <code>SEPAY_API_KEY</code> từ file <code>.env</code>.</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- LEAD DETAIL DRAWER -->
+  <div id="lead-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="drawer">
+      <div class="drawer-head">
+        <div>
+          <h2 id="drawer-title" class="font-heading" style="font-size:1.1rem;">Chi tiết khách hàng</h2>
+          <div id="drawer-sub" class="cell-sub"></div>
+        </div>
+        <button id="drawer-close" type="button" class="btn btn-outline btn-sm" aria-label="Đóng">Đóng</button>
+      </div>
+      <div class="drawer-body">
+        <div class="meta-grid" id="drawer-meta"></div>
+        <div class="field">
+          <label for="edit-status">Trạng thái xử lý</label>
+          <select id="edit-status" class="select">
+            <option value="pending">Chờ thanh toán</option>
+            <option value="contacted">Đã liên hệ tư vấn</option>
+            <option value="paid">Đã thanh toán</option>
+            <option value="cancelled">Đã hủy</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="edit-amount">Số tiền đã thu (VND)</label>
+          <input id="edit-amount" class="input tabular" type="number" min="0" step="1000">
+        </div>
+        <div class="field">
+          <label for="edit-crm-notes">Ghi chú chăm sóc khách hàng (CSKH nội bộ)</label>
+          <textarea id="edit-crm-notes" class="textarea" placeholder="VD: Đã gửi báo giá gói In-house 25 học viên, hẹn khai giảng tháng sau..."></textarea>
+        </div>
+      </div>
+      <div class="drawer-foot">
+        <button id="drawer-delete-btn" type="button" class="btn btn-outline btn-sm" style="color:#DC2626;border-color:#FCA5A5;">Xóa Lead</button>
+        <div style="display:flex;gap:8px;">
+          <button id="drawer-cancel-btn" type="button" class="btn btn-outline btn-sm">Hủy</button>
+          <button id="drawer-save-btn" type="button" class="btn btn-primary btn-sm">Lưu thay đổi</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-wrap" class="toast-wrap" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var state = {
+        leads: [],
+        transactions: [],
+        leadStatus: 'all',
+        leadSearch: '',
+        txStatus: 'all',
+        editingLeadId: null,
+        deleteArmed: false
+      };
+
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function fmtVnd(amount) {
+        return (Number(amount) || 0).toLocaleString('vi-VN') + ' đ';
+      }
+
+      function fmtDate(iso) {
+        if (!iso) return '-';
+        try {
+          var d = new Date(iso);
+          if (isNaN(d.getTime())) return esc(iso);
+          return d.toLocaleString('vi-VN', { hour12: false });
+        } catch (e) {
+          return esc(iso);
+        }
+      }
+
+      function statusLabel(st) {
+        var map = {
+          pending: 'Chờ thanh toán',
+          paid: 'Đã thanh toán',
+          contacted: 'Đã liên hệ',
+          cancelled: 'Đã hủy',
+          matched: 'Tự động khớp',
+          manual: 'Khớp thủ công',
+          unmatched: 'Chưa khớp',
+          ignored: 'Bỏ qua'
+        };
+        return map[st] || st;
+      }
+
+      function toast(msg, type) {
+        var wrap = document.getElementById('toast-wrap');
+        var el = document.createElement('div');
+        el.className = 'toast ' + (type || 'info');
+        el.textContent = msg;
+        wrap.appendChild(el);
+        setTimeout(function () {
+          if (el.parentNode) el.parentNode.removeChild(el);
+        }, 3400);
+      }
+
+      function api(url, opts) {
+        return fetch(url, Object.assign({ credentials: 'same-origin' }, opts || {})).then(function (res) {
+          return res.json().catch(function () { return {}; }).then(function (data) {
+            if (res.status === 401 && url !== '/api/admin/login') {
+              showLogin();
+              throw new Error('UNAUTHORIZED');
+            }
+            return { ok: res.ok, status: res.status, data: data };
+          });
+        });
+      }
+
+      function showLogin() {
+        document.getElementById('login-screen').style.display = 'flex';
+        document.getElementById('app-shell').classList.remove('is-active');
+      }
+
+      function showApp() {
+        document.getElementById('login-screen').style.display = 'none';
+        document.getElementById('app-shell').classList.add('is-active');
+      }
+
+      /* Theme Toggle */
+      var themeBtn = document.getElementById('theme-btn');
+      var themeText = document.getElementById('theme-btn-text');
+      function syncThemeText() {
+        var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        themeText.textContent = isDark ? 'Sáng' : 'Tối';
+      }
+      syncThemeText();
+      themeBtn.addEventListener('click', function () {
+        var cur = document.documentElement.getAttribute('data-theme');
+        var next = cur === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('npm_crm_theme', next); } catch (e) {}
+        syncThemeText();
+      });
+
+      /* Tabs */
+      document.querySelectorAll('.tab-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = btn.getAttribute('data-tab');
+          document.querySelectorAll('.tab-btn').forEach(function (b) {
+            var act = b === btn;
+            b.classList.toggle('is-active', act);
+            b.setAttribute('aria-selected', act ? 'true' : 'false');
+          });
+          document.querySelectorAll('.tab-panel').forEach(function (p) {
+            p.classList.toggle('is-active', p.id === 'panel-' + target);
+          });
+        });
+      });
+
+      /* Login & Logout */
+      document.getElementById('login-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var errBox = document.getElementById('login-error');
+        errBox.classList.remove('is-visible');
+        var btn = document.getElementById('login-submit');
+        btn.disabled = true;
+        api('/api/admin/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            username: document.getElementById('login-user').value.trim(),
+            password: document.getElementById('login-pass').value
+          })
+        }).then(function (res) {
+          if (!res.ok) {
+            errBox.textContent = (res.data && res.data.error) || 'Đăng nhập thất bại.';
+            errBox.classList.add('is-visible');
+            return;
+          }
+          showApp();
+          loadAll();
+          toast('Đăng nhập Mini CRM thành công!', 'success');
+        }).catch(function () {
+          errBox.textContent = 'Không thể kết nối máy chủ Mini CRM.';
+          errBox.classList.add('is-visible');
+        }).finally(function () {
+          btn.disabled = false;
+        });
+      });
+
+      document.getElementById('logout-btn').addEventListener('click', function () {
+        api('/api/admin/logout', { method: 'POST' }).then(function () {
+          document.getElementById('login-pass').value = '';
+          showLogin();
+          toast('Đã đăng xuất an toàn.');
+        });
+      });
+
+      /* Loaders */
+      function loadStats() {
+        return api('/api/admin/stats').then(function (res) {
+          if (!res.ok || !res.data.stats) return;
+          var s = res.data.stats;
+          document.getElementById('kpi-total').textContent = s.total_leads.toLocaleString('vi-VN');
+          document.getElementById('kpi-pending').textContent = s.pending_leads.toLocaleString('vi-VN');
+          document.getElementById('kpi-paid').textContent = s.paid_leads.toLocaleString('vi-VN');
+          document.getElementById('kpi-rate').textContent = 'Tỷ lệ chuyển đổi: ' + s.conversion_rate + '%';
+          document.getElementById('kpi-revenue').textContent = fmtVnd(s.total_revenue);
+          document.getElementById('kpi-unmatched').textContent = 'Giao dịch chưa khớp: ' + s.unmatched_tx;
+          document.getElementById('badge-leads').textContent = s.total_leads;
+          var txBadge = document.getElementById('badge-tx');
+          txBadge.textContent = s.unmatched_tx > 0 ? (s.unmatched_tx + ' chưa khớp') : s.total_tx;
+          txBadge.classList.toggle('badge-warn', s.unmatched_tx > 0);
+
+          var uAlert = document.getElementById('unmatched-alert');
+          if (s.unmatched_tx > 0) {
+            uAlert.textContent = 'Đang có ' + s.unmatched_tx + ' giao dịch tiền vào ACB chưa khớp tự động (do khách ghi thiếu nội dung CK). Bạn có thể chọn khách hàng ngay trên từng dòng để khớp thủ công.';
+            uAlert.classList.add('is-visible');
+          } else {
+            uAlert.classList.remove('is-visible');
+          }
+        });
+      }
+
+      function renderLeads() {
+        var tbody = document.getElementById('leads-tbody');
+        var simSel = document.getElementById('sim-lead-select');
+        var prevSimVal = simSel.value;
+
+        simSel.innerHTML = '<option value="">-- Hoặc tự nhập nội dung chuyển khoản bên dưới --</option>';
+        state.leads.forEach(function (l) {
+          var opt = document.createElement('option');
+          opt.value = l.transfer_content;
+          opt.textContent = '#' + l.id + ' - ' + l.full_name + ' (' + l.phone + ') - ' + statusLabel(l.status);
+          simSel.appendChild(opt);
+        });
+        if (prevSimVal) simSel.value = prevSimVal;
+
+        if (!state.leads.length) {
+          tbody.innerHTML = '<tr><td colspan="7"><div class="empty-state"><h3>Chưa có khách hàng nào</h3><p>Khách hàng đăng ký từ Website khóa học sẽ tự động xuất hiện tại đây.</p></div></td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = state.leads.map(function (l) {
+          var safePhone = esc(l.phone);
+          var modeText = l.training_mode ? (' - ' + esc(l.training_mode)) : '';
+          var quickApprove = l.status !== 'paid'
+            ? '<button type="button" class="btn btn-success btn-sm" data-quick-pay="' + l.id + '">Duyệt đã thu</button>'
+            : '';
+          return '<tr>'
+            + '<td><div class="cell-main">' + esc(l.full_name) + '</div><div class="cell-sub">' + esc(l.company || 'Khách hàng cá nhân') + modeText + '</div></td>'
+            + '<td class="tabular"><div class="cell-main">' + safePhone + '</div><div class="cell-sub">' + esc(l.email || '-') + '</div>'
+            + '<div class="quick-links"><a class="mini-link" href="tel:' + safePhone + '">Gọi</a><a class="mini-link" href="https://zalo.me/' + safePhone + '" target="_blank" rel="noopener noreferrer">Zalo</a></div></td>'
+            + '<td><span class="code-chip">' + esc(l.transfer_content) + '</span></td>'
+            + '<td class="tabular"><strong>' + (l.paid_amount > 0 ? fmtVnd(l.paid_amount) : '-') + '</strong></td>'
+            + '<td><span class="status-badge st-' + esc(l.status) + '">' + esc(statusLabel(l.status)) + '</span></td>'
+            + '<td class="tabular"><div class="cell-sub">' + fmtDate(l.created_at) + '</div></td>'
+            + '<td><div class="row-actions"><button type="button" class="btn btn-outline btn-sm" data-open-lead="' + l.id + '">Chi tiết</button>' + quickApprove + '</div></td>'
+            + '</tr>';
+        }).join('');
+      }
+
+      function loadLeads() {
+        var q = new URLSearchParams({ search: state.leadSearch, status: state.leadStatus });
+        document.getElementById('export-csv-btn').href = '/api/admin/leads/export.csv?status=' + encodeURIComponent(state.leadStatus);
+        return api('/api/admin/leads?' + q.toString()).then(function (res) {
+          if (!res.ok) return;
+          state.leads = res.data.leads || [];
+          renderLeads();
+        });
+      }
+
+      function renderTransactions() {
+        var tbody = document.getElementById('tx-tbody');
+        if (!state.transactions.length) {
+          tbody.innerHTML = '<tr><td colspan="6"><div class="empty-state"><h3>Chưa có giao dịch ngân hàng nào</h3><p>Khi SePay báo tiền vào tài khoản ACB 51982139 (hoặc khi bạn chạy Test Giả Lập), giao dịch sẽ ghi nhận tại đây.</p></div></td></tr>';
+          return;
+        }
+
+        var leadOpts = state.leads.map(function (l) {
+          return '<option value="' + l.id + '">#' + l.id + ' ' + esc(l.full_name) + ' (' + esc(l.phone) + ')</option>';
+        }).join('');
+
+        tbody.innerHTML = state.transactions.map(function (tx) {
+          var matchCell = '';
+          if (tx.matched_lead_id) {
+            matchCell = '<div class="cell-main">#' + tx.matched_lead_id + ' ' + esc(tx.lead_name || '') + '</div><div class="cell-sub tabular">' + esc(tx.lead_phone || '') + '</div>';
+          } else if (tx.transfer_type === 'in' && state.leads.length) {
+            matchCell = '<div style="display:flex;gap:6px;align-items:center;"><select class="select" style="min-height:34px;padding:4px 8px;font-size:0.8rem;" data-match-select="' + tx.id + '">' + leadOpts + '</select><button type="button" class="btn btn-primary btn-sm" data-match-tx="' + tx.id + '">Gắn</button></div>';
+          } else {
+            matchCell = '<span class="cell-sub">-</span>';
+          }
+
+          return '<tr>'
+            + '<td class="tabular"><div class="cell-sub">' + esc(tx.transaction_date || fmtDate(tx.received_at)) + '</div><div class="cell-sub">Ref: ' + esc(tx.reference_code || tx.sepay_id) + '</div></td>'
+            + '<td class="tabular"><div class="cell-main">' + esc(tx.gateway) + '</div><div class="cell-sub">' + esc(tx.account_number) + '</div></td>'
+            + '<td><span class="code-chip">' + esc(tx.content) + '</span></td>'
+            + '<td class="tabular" style="color:#16A34A;font-weight:800;">+' + fmtVnd(tx.transfer_amount) + '</td>'
+            + '<td><span class="status-badge st-' + esc(tx.match_status) + '">' + esc(statusLabel(tx.match_status)) + '</span></td>'
+            + '<td>' + matchCell + '</td>'
+            + '</tr>';
+        }).join('');
+      }
+
+      function loadTransactions() {
+        return api('/api/admin/transactions?status=' + encodeURIComponent(state.txStatus)).then(function (res) {
+          if (!res.ok) return;
+          state.transactions = res.data.transactions || [];
+          renderTransactions();
+        });
+      }
+
+      function loadSettings() {
+        return api('/api/admin/settings').then(function (res) {
+          if (!res.ok || !res.data.settings) return;
+          var s = res.data.settings;
+          var ep = res.data.endpoints || {};
+          document.getElementById('set-bank-name').value = s.bank_name || '';
+          document.getElementById('set-bank-stk').value = s.bank_stk || '';
+          document.getElementById('set-account-name').value = s.account_name || '';
+          document.getElementById('set-prefix').value = s.transfer_prefix || 'KDAI';
+          document.getElementById('set-min-amount').value = s.min_amount || '0';
+          document.getElementById('ep-sepay').value = ep.sepay_webhook || '';
+          document.getElementById('ep-landing').value = ep.landing_webhook || '';
+          document.getElementById('ep-key').value = ep.sepay_key_masked || '';
+        });
+      }
+
+      function loadAll() {
+        return Promise.all([loadStats(), loadLeads(), loadSettings()]).then(function () {
+          return loadTransactions();
+        });
+      }
+
+      /* Filters & Search */
+      var searchTimer = null;
+      document.getElementById('lead-search').addEventListener('input', function (e) {
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(function () {
+          state.leadSearch = e.target.value.trim();
+          loadLeads();
+        }, 220);
+      });
+
+      document.getElementById('lead-filters').addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-status]');
+        if (!btn) return;
+        state.leadStatus = btn.getAttribute('data-status');
+        document.querySelectorAll('#lead-filters .filter-pill').forEach(function (p) {
+          p.classList.toggle('is-active', p === btn);
+        });
+        loadLeads();
+      });
+
+      document.getElementById('tx-filters').addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-tx-status]');
+        if (!btn) return;
+        state.txStatus = btn.getAttribute('data-tx-status');
+        document.querySelectorAll('#tx-filters .filter-pill').forEach(function (p) {
+          p.classList.toggle('is-active', p === btn);
+        });
+        loadTransactions();
+      });
+
+      document.getElementById('refresh-btn').addEventListener('click', function () {
+        loadAll().then(function () { toast('Đã cập nhật dữ liệu mới nhất.'); });
+      });
+      document.getElementById('refresh-tx-btn').addEventListener('click', function () {
+        loadAll().then(function () { toast('Đã tải lại nhật ký giao dịch.'); });
+      });
+
+      /* Delegated table actions */
+      document.getElementById('leads-tbody').addEventListener('click', function (e) {
+        var openBtn = e.target.closest('[data-open-lead]');
+        if (openBtn) {
+          openLeadDrawer(Number(openBtn.getAttribute('data-open-lead')));
+          return;
+        }
+        var payBtn = e.target.closest('[data-quick-pay]');
+        if (payBtn) {
+          var id = Number(payBtn.getAttribute('data-quick-pay'));
+          payBtn.disabled = true;
+          api('/api/admin/leads/' + id, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ status: 'paid' })
+          }).then(function (res) {
+            if (res.ok) {
+              toast('Đã xác nhận trạng thái Đã thanh toán!', 'success');
+              loadAll();
+            }
+          });
+        }
+      });
+
+      document.getElementById('tx-tbody').addEventListener('click', function (e) {
+        var matchBtn = e.target.closest('[data-match-tx]');
+        if (!matchBtn) return;
+        var txId = Number(matchBtn.getAttribute('data-match-tx'));
+        var sel = document.querySelector('[data-match-select="' + txId + '"]');
+        if (!sel || !sel.value) return;
+        matchBtn.disabled = true;
+        api('/api/admin/transactions/' + txId + '/match', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ lead_id: Number(sel.value) })
+        }).then(function (res) {
+          if (res.ok) {
+            toast('Đã khớp giao dịch ngân hàng vào khách hàng!', 'success');
+            loadAll();
+          } else {
+            toast((res.data && res.data.error) || 'Không thể khớp giao dịch.', 'error');
+            matchBtn.disabled = false;
+          }
+        });
+      });
+
+      /* Lead Detail Drawer */
+      var modal = document.getElementById('lead-modal');
+      var deleteBtn = document.getElementById('drawer-delete-btn');
+      function closeDrawer() {
+        modal.classList.remove('is-open');
+        state.editingLeadId = null;
+        state.deleteArmed = false;
+        deleteBtn.textContent = 'Xóa Lead';
+      }
+
+      function openLeadDrawer(id) {
+        var lead = state.leads.find(function (x) { return x.id === id; });
+        if (!lead) return;
+        state.editingLeadId = id;
+        state.deleteArmed = false;
+        deleteBtn.textContent = 'Xóa Lead';
+        document.getElementById('drawer-title').textContent = lead.full_name;
+        document.getElementById('drawer-sub').textContent = 'Mã Lead #' + lead.id + ' - Đăng ký lúc ' + fmtDate(lead.created_at);
+        document.getElementById('drawer-meta').innerHTML = [
+          ['Số điện thoại', lead.phone],
+          ['Email', lead.email || '-'],
+          ['Doanh nghiệp', lead.company || '-'],
+          ['Hình thức', lead.training_mode || '-'],
+          ['Nội dung CK', lead.transfer_content],
+          ['Nguồn UTM', [lead.utm_source, lead.utm_campaign].filter(Boolean).join(' / ') || 'Trực tiếp'],
+          ['Ghi chú của khách', lead.notes || 'Không có'],
+          ['Thanh toán lúc', lead.paid_at ? fmtDate(lead.paid_at) : 'Chưa thanh toán']
+        ].map(function (pair) {
+          return '<div class="meta-box"><span>' + esc(pair[0]) + '</span><strong>' + esc(pair[1]) + '</strong></div>';
+        }).join('');
+
+        document.getElementById('edit-status').value = lead.status;
+        document.getElementById('edit-amount').value = lead.paid_amount || 0;
+        document.getElementById('edit-crm-notes').value = lead.crm_notes || '';
+        modal.classList.add('is-open');
+      }
+
+      document.getElementById('drawer-close').addEventListener('click', closeDrawer);
+      document.getElementById('drawer-cancel-btn').addEventListener('click', closeDrawer);
+      modal.addEventListener('click', function (e) { if (e.target === modal) closeDrawer(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.classList.contains('is-open')) closeDrawer(); });
+
+      document.getElementById('drawer-save-btn').addEventListener('click', function () {
+        if (!state.editingLeadId) return;
+        api('/api/admin/leads/' + state.editingLeadId, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            status: document.getElementById('edit-status').value,
+            paid_amount: Number(document.getElementById('edit-amount').value) || 0,
+            crm_notes: document.getElementById('edit-crm-notes').value
+          })
+        }).then(function (res) {
+          if (res.ok) {
+            toast('Đã lưu thông tin khách hàng!', 'success');
+            closeDrawer();
+            loadAll();
+          }
+        });
+      });
+
+      deleteBtn.addEventListener('click', function () {
+        if (!state.editingLeadId) return;
+        if (!state.deleteArmed) {
+          state.deleteArmed = true;
+          deleteBtn.textContent = 'Bấm lại để xác nhận xóa';
+          return;
+        }
+        api('/api/admin/leads/' + state.editingLeadId, { method: 'DELETE' }).then(function (res) {
+          if (res.ok) {
+            toast('Đã xóa khách hàng khỏi danh sách.', 'info');
+            closeDrawer();
+            loadAll();
+          }
+        });
+      });
+
+      /* Simulator */
+      document.getElementById('sim-lead-select').addEventListener('change', function (e) {
+        if (e.target.value) document.getElementById('sim-content').value = e.target.value;
+      });
+
+      document.getElementById('sim-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var box = document.getElementById('sim-result');
+        var btn = document.getElementById('sim-submit');
+        btn.disabled = true;
+        api('/api/admin/simulate-sepay', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            content: document.getElementById('sim-content').value.trim(),
+            amount: Number(document.getElementById('sim-amount').value) || 5000000
+          })
+        }).then(function (res) {
+          if (res.ok && res.data.matched_lead_id) {
+            box.className = 'alert-inline is-visible success';
+            box.textContent = 'Thành công! Giao dịch giả lập đã TỰ ĐỘNG KHỚP vào Lead #' + res.data.matched_lead_id + ' và đổi trạng thái sang Đã thanh toán.';
+            toast('SePay giả lập đã khớp tự động vào Lead #' + res.data.matched_lead_id, 'success');
+          } else {
+            box.className = 'alert-inline is-visible info';
+            box.textContent = 'Đã lưu giao dịch giả lập vào Nhật ký SePay (chưa khớp Lead nào do không tìm thấy SĐT đăng ký phù hợp).';
+          }
+          loadAll();
+        }).finally(function () {
+          btn.disabled = false;
+        });
+      });
+
+      /* Settings & Copy */
+      document.getElementById('settings-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var msg = document.getElementById('settings-msg');
+        api('/api/admin/settings', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            bank_name: document.getElementById('set-bank-name').value.trim(),
+            bank_stk: document.getElementById('set-bank-stk').value.trim(),
+            account_name: document.getElementById('set-account-name').value.trim(),
+            transfer_prefix: document.getElementById('set-prefix').value.trim(),
+            min_amount: document.getElementById('set-min-amount').value
+          })
+        }).then(function (res) {
+          if (res.ok) {
+            msg.className = 'alert-inline is-visible success';
+            msg.textContent = 'Đã lưu cấu hình đối soát ngân hàng thành công!';
+            toast('Đã lưu cài đặt Mini CRM.', 'success');
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-copy]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var input = document.getElementById(btn.getAttribute('data-copy'));
+          if (!input || !input.value) return;
+          var text = input.value;
+          function done() { toast('Đã sao chép: ' + text, 'success'); }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done).catch(function () {
+              input.select();
+              try { document.execCommand('copy'); } catch (e) {}
+              done();
+            });
+          } else {
+            input.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            done();
+          }
+        });
+      });
+
+      /* Initial session check */
+      api('/api/admin/me').then(function (res) {
+        if (res.ok) {
+          showApp();
+          loadAll();
+        } else {
+          showLogin();
+        }
+      }).catch(function () {
+        showLogin();
+      });
+    })();
+  </script>
+</body>
+</html>

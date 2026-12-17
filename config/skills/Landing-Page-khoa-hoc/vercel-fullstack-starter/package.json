@@ -1,0 +1,9 @@
+{
+  "name": "khoa-hoc-ai-phat-trien-kinh-doanh",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Khóa học A.I - Phát triển kinh doanh (Landing Page + Mini CRM & SePay VietQR) - Nguyễn Đình Nam - AI Marketing",
+  "engines": {
+    "node": "22.x"
+  }
+}
